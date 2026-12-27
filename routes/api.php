@@ -14,6 +14,9 @@ Route::prefix('auth')->group(function () {
 
     Route::middleware('auth:api')->group(function () {
         Route::get('me', [AuthController::class, 'me']);
+        Route::patch('me', [AuthController::class, 'updateProfile']);
+        Route::put('me/password', [AuthController::class, 'changePassword'])
+            ->middleware('throttle:5,1');
         Route::post('logout', [AuthController::class, 'logout']);
     });
 });

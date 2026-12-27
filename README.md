@@ -40,6 +40,8 @@ php artisan l5-swagger:generate
 | `POST` | `/api/auth/login` | Authenticate and issue a JWT |
 | `POST` | `/api/auth/refresh` | Refresh a JWT |
 | `GET` | `/api/auth/me` | Get the authenticated user |
+| `PATCH` | `/api/auth/me` | Update your name, email, or university |
+| `PUT` | `/api/auth/me/password` | Change password after confirming the current password |
 | `POST` | `/api/auth/logout` | Invalidate the current JWT |
 
-Use the issued token as a bearer token for protected endpoints.
+Use the issued token as a bearer token for protected endpoints. Profile updates cannot change account roles. Changing an email address clears its verification timestamp.
