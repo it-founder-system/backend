@@ -10,9 +10,9 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $name = config('Siekwowo');
-        $email = config('mengsiek8@gmail.com');
-        $password = config('meng@123gris');
+        $name = config('admin.name');
+        $email = config('admin.email');
+        $password = config('admin.password');
 
         if (! is_string($name) || trim($name) === '') {
             throw new InvalidArgumentException('Set ADMIN_NAME before running database seeders.');
